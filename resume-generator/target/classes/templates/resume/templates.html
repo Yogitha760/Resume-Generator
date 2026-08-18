@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Select Template – Resume Generator</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<div class="navbar">
+    <a href="/dashboard" class="brand">📄 Resume Generator</a>
+    <nav>
+        <a th:href="@{/dashboard}">Dashboard</a>
+    </nav>
+</div>
+
+<div class="container">
+    <h1 style="color:#2c3e50;margin-bottom:0.5rem;">Choose a Template</h1>
+    <p style="color:#888;margin-bottom:2rem;">
+        Select the design that best represents your style.
+    </p>
+
+    <form th:action="@{/template/apply/{id}(id=${resume.id})}" method="post">
+        <input type="hidden" name="templateName"
+               id="selectedTemplate" value="classic">
+
+        <div class="template-grid">
+
+            <div class="template-card selected" data-template="classic"
+                 onclick="selectTemplate('classic')">
+                <div class="template-thumbnail"
+                     style="background:linear-gradient(135deg,#2c3e50,#3498db);
+                            display:flex;align-items:center;justify-content:center;
+                            color:#fff;font-size:1.5rem;">📄</div>
+                <div class="template-name">Classic</div>
+            </div>
+
+            <div class="template-card" data-template="modern"
+                 onclick="selectTemplate('modern')">
+                <div class="template-thumbnail"
+                     style="background:linear-gradient(135deg,#8e44ad,#3498db);
+                            display:flex;align-items:center;justify-content:center;
+                            color:#fff;font-size:1.5rem;">✨</div>
+                <div class="template-name">Modern</div>
+            </div>
+
+            <div class="template-card" data-template="minimal"
+                 onclick="selectTemplate('minimal')">
+                <div class="template-thumbnail"
+                     style="background:linear-gradient(135deg,#27ae60,#2ecc71);
+                            display:flex;align-items:center;justify-content:center;
+                            color:#fff;font-size:1.5rem;">🍃</div>
+                <div class="template-name">Minimal</div>
+            </div>
+
+            <div class="template-card" data-template="executive"
+                 onclick="selectTemplate('executive')">
+                <div class="template-thumbnail"
+                     style="background:linear-gradient(135deg,#c0392b,#e74c3c);
+                            display:flex;align-items:center;justify-content:center;
+                            color:#fff;font-size:1.5rem;">👔</div>
+                <div class="template-name">Executive</div>
+            </div>
+
+        </div>
+
+        <div style="text-align:center;margin-top:2rem;">
+            <button type="submit" class="btn btn-primary"
+                    style="padding:0.8rem 2.5rem;">
+                Apply Template
+            </button>
+            <a th:href="@{/resume/{id}/preview(id=${resume.id})}"
+               class="btn btn-outline" style="margin-left:1rem;">
+                Cancel
+            </a>
+        </div>
+    </form>
+</div>
+
+<script>
+function selectTemplate(name) {
+    document.querySelectorAll('.template-card')
+            .forEach(c => c.classList.remove('selected'));
+    event.currentTarget.classList.add('selected');
+    document.getElementById('selectedTemplate').value = name;
+}
+</script>
+</body>
+</html>

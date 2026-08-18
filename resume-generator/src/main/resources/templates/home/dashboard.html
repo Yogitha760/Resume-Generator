@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard – Resume Generator</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<!-- Navbar -->
+<div class="navbar">
+    <a href="/dashboard" class="brand">📄 Resume Generator</a>
+    <nav>
+        <a th:href="@{/dashboard}">Dashboard</a>
+        <a th:href="@{/resume/new}">New Resume</a>
+        <form th:action="@{/logout}" method="post" style="display:inline;">
+            <button type="submit"
+                    style="background:none;border:none;color:#ecf0f1;
+                           cursor:pointer;font-size:0.95rem;margin-left:1.5rem;">
+                Logout
+            </button>
+        </form>
+    </nav>
+</div>
+
+<div class="container">
+
+    <!-- Welcome -->
+    <div style="margin-bottom:1.5rem;">
+        <h1 style="color:#2c3e50;">
+            Welcome back,
+            <span th:text="${user.firstName}">User</span>! 👋
+        </h1>
+        <p style="color:#888;">Manage and build your professional resumes.</p>
+    </div>
+
+    <!-- Stats -->
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-number" th:text="${resumeCount}">0</div>
+            <div class="stat-label">Total Resumes</div>
+        </div>
+        <div class="stat-card" style="border-left-color:#27ae60;">
+            <div class="stat-number"
+                 style="color:#27ae60;"
+                 th:text="${user.email}">—</div>
+            <div class="stat-label">Account Email</div>
+        </div>
+    </div>
+
+    <!-- Action bar -->
+    <div style="display:flex;justify-content:space-between;
+                align-items:center;margin-bottom:1.5rem;">
+        <h2 style="color:#2c3e50;">My Resumes</h2>
+        <a th:href="@{/resume/new}" class="btn btn-primary">+ New Resume</a>
+    </div>
+
+    <!-- Resume grid -->
+    <div class="resume-grid" th:if="${!resumes.isEmpty()}">
+        <div class="resume-card" th:each="resume : ${resumes}">
+            <div class="resume-title" th:text="${resume.title}">Resume Title</div>
+            <div class="resume-date"
+                 th:text="${#temporals.format(resume.updatedAt,'MMM dd, yyyy')}">
+                Jan 01, 2024
+            </div>
+            <div class="actions">
+                <a th:href="@{/resume/{id}/preview(id=${resume.id})}"
+                   class="btn btn-outline">Preview</a>
+                <a th:href="@{/resume/{id}/edit(id=${resume.id})}"
+                   class="btn btn-primary">Edit</a>
+                <a th:href="@{/resume/{id}/download(id=${resume.id})}"
+                   class="btn btn-success">PDF</a>
+                <form th:action="@{/resume/{id}/delete(id=${resume.id})}"
+                      method="post" style="display:inline;"
+                      onsubmit="return confirm('Delete this resume?')">
+                    <button class="btn btn-danger">Delete</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Empty state -->
+    <div class="card" th:if="${resumes.isEmpty()}"
+         style="text-align:center;padding:3rem;">
+        <p style="font-size:3rem;">📄</p>
+        <h3 style="color:#2c3e50;margin:0.5rem 0;">No resumes yet</h3>
+        <p style="color:#888;margin-bottom:1.5rem;">
+            Create your first professional resume in minutes.
+        </p>
+        <a th:href="@{/resume/new}" class="btn btn-primary">Get Started</a>
+    </div>
+
+</div>
+</body>
+</html>

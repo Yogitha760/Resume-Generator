@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Register – Resume Generator</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="auth-wrapper">
+    <div class="auth-box" style="max-width:500px;">
+        <h2>Create Account</h2>
+
+        <div class="alert alert-danger"
+             th:if="${errorMessage}"
+             th:text="${errorMessage}">
+        </div>
+
+        <form th:action="@{/register}" method="post"
+              th:object="${user}" id="registerForm">
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>First Name</label>
+                    <input type="text" class="form-control"
+                           th:field="*{firstName}" placeholder="John" required>
+                    <span style="color:#e74c3c;font-size:0.8rem;"
+                          th:errors="*{firstName}"></span>
+                </div>
+                <div class="form-group">
+                    <label>Last Name</label>
+                    <input type="text" class="form-control"
+                           th:field="*{lastName}" placeholder="Doe" required>
+                    <span style="color:#e74c3c;font-size:0.8rem;"
+                          th:errors="*{lastName}"></span>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Username</label>
+                <input type="text" class="form-control"
+                       th:field="*{username}" placeholder="johndoe" required>
+                <span style="color:#e74c3c;font-size:0.8rem;"
+                      th:errors="*{username}"></span>
+            </div>
+
+            <div class="form-group">
+                <label>Email</label>
+                <input type="email" class="form-control"
+                       th:field="*{email}" placeholder="john@example.com" required>
+                <span style="color:#e74c3c;font-size:0.8rem;"
+                      th:errors="*{email}"></span>
+            </div>
+
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" id="password" class="form-control"
+                       th:field="*{password}" placeholder="Min. 6 characters" required>
+                <span style="color:#e74c3c;font-size:0.8rem;"
+                      th:errors="*{password}"></span>
+            </div>
+
+            <div class="form-group">
+                <label>Confirm Password</label>
+                <input type="password" id="confirmPassword" class="form-control"
+                       th:field="*{confirmPassword}" placeholder="Repeat password" required>
+                <span id="passwordError"></span>
+            </div>
+
+            <button type="submit" class="btn btn-success"
+                    style="width:100%;">Create Account</button>
+        </form>
+
+        <p style="text-align:center;margin-top:1rem;font-size:0.9rem;">
+            Already have an account?
+            <a th:href="@{/login}" style="color:#3498db;">Sign in</a>
+        </p>
+    </div>
+</div>
+<script th:src="@{/js/validation.js}"></script>
+</body>
+</html>

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${resume.title} + ' – Preview'">Resume Preview</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <style>
+        @media print {
+            .no-print { display: none !important; }
+            .resume-preview { box-shadow: none; margin: 0; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Action bar (no-print) -->
+<div class="navbar no-print">
+    <a href="/dashboard" class="brand">📄 Resume Generator</a>
+    <nav>
+        <a th:href="@{/dashboard}">Dashboard</a>
+        <a th:href="@{/resume/{id}/edit(id=${resume.id})}">Edit</a>
+        <a th:href="@{/template/select/{id}(id=${resume.id})}">Templates</a>
+    </nav>
+</div>
+
+<div class="container no-print"
+     style="display:flex;gap:1rem;margin-bottom:1rem;">
+    <a th:href="@{/resume/{id}/download(id=${resume.id})}"
+       class="btn btn-success">⬇ Download PDF</a>
+    <button id="printResume" class="btn btn-primary">🖨 Print</button>
+    <a th:href="@{/dashboard}" class="btn btn-outline">← Back</a>
+</div>
+
+<!-- Resume Preview -->
+<div class="resume-preview">
+
+    <!-- Header -->
+    <div class="preview-header">
+        <div class="preview-name"
+             th:text="${user.firstName} + ' ' + ${user.lastName}">
+            Full Name
+        </div>
+        <div class="preview-contact">
+            <span th:if="${resume.phone}"
+                  th:text="${resume.phone}"></span>
+            <span th:if="${resume.phone}"> | </span>
+            <span th:text="${user.email}"></span>
+            <span th:if="${resume.linkedIn}"> | </span>
+            <span th:if="${resume.linkedIn}"
+                  th:text="${resume.linkedIn}"></span>
+            <span th:if="${resume.address}"> | </span>
+            <span th:if="${resume.address}"
+                  th:text="${resume.address}"></span>
+        </div>
+    </div>
+
+    <!-- Summary -->
+    <div class="preview-section"
+         th:if="${resume.summary != null and !resume.summary.isEmpty()}">
+        <h3>Professional Summary</h3>
+        <p th:text="${resume.summary}"></p>
+    </div>
+
+    <!-- Work Experience -->
+    <div class="preview-section"
+         th:if="${resume.workExperiences != null
+                 and !resume.workExperiences.isEmpty()}">
+        <h3>Work Experience</h3>
+        <div th:each="exp : ${resume.workExperiences}"
+             style="margin-bottom:1rem;">
+            <div style="display:flex;justify-content:space-between;">
+                <strong th:text="${exp.position} + ', ' + ${exp.company}"></strong>
+                <span style="font-size:0.85rem;color:#888;">
+                    <span th:text="${exp.startDate}"></span> –
+                    <span th:if="${exp.isCurrent}">Present</span>
+                    <span th:unless="${exp.isCurrent}"
+                          th:text="${exp.endDate}"></span>
+                </span>
+            </div>
+            <p style="margin-top:0.4rem;font-size:0.9rem;"
+               th:text="${exp.description}"></p>
+        </div>
+    </div>
+
+    <!-- Education -->
+    <div class="preview-section"
+         th:if="${resume.educations != null
+                 and !resume.educations.isEmpty()}">
+        <h3>Education</h3>
+        <div th:each="edu : ${resume.educations}"
+             style="margin-bottom:0.8rem;">
+            <div style="display:flex;justify-content:space-between;">
+                <strong th:text="${edu.degree} + ' in ' + ${edu.fieldOfStudy}"></strong>
+                <span style="font-size:0.85rem;color:#888;">
+                    <span th:text="${edu.startYear}"></span> –
+                    <span th:text="${edu.endYear}"></span>
+                </span>
+            </div>
+            <div style="font-size:0.9rem;color:#555;"
+                 th:text="${edu.institution}"></div>
+            <div style="font-size:0.85rem;color:#888;"
+                 th:if="${edu.gpa}">GPA: <span th:text="${edu.gpa}"></span></div>
+        </div>
+    </div>
+
+    <!-- Skills -->
+    <div class="preview-section"
+         th:if="${resume.skills != null and !resume.skills.isEmpty()}">
+        <h3>Skills</h3>
+        <div style="display:flex;flex-wrap:wrap;gap:0.5rem;">
+            <span th:each="skill : ${resume.skills}"
+                  style="background:#eef2ff;color:#3498db;padding:0.3rem 0.8rem;
+                         border-radius:20px;font-size:0.85rem;"
+                  th:text="${skill.name}"></span>
+        </div>
+    </div>
+
+</div>
+
+<script th:src="@{/js/validation.js}"></script>
+</body>
+</html>

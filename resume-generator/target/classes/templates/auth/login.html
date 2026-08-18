@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Login – Resume Generator</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="auth-wrapper">
+    <div class="auth-box">
+        <h2>🎓 Resume Generator</h2>
+        <p style="text-align:center;color:#888;margin-bottom:1.5rem;">
+            Sign in to your account
+        </p>
+
+        <!-- Success message after registration -->
+        <div class="alert alert-success"
+             th:if="${param.registered}">
+            Registration successful! Please sign in.
+        </div>
+
+        <!-- Logout message -->
+        <div class="alert alert-info"
+             th:if="${param.logout}">
+            You have been logged out.
+        </div>
+
+        <!-- Error message -->
+        <div class="alert alert-danger"
+             th:if="${param.error}">
+            Invalid username or password.
+        </div>
+
+        <form th:action="@{/login}" method="post">
+            <div class="form-group">
+                <label for="username">Username</label>
+                <input type="text" id="username" name="username"
+                       class="form-control" placeholder="Enter username" required>
+            </div>
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password"
+                       class="form-control" placeholder="Enter password" required>
+            </div>
+            <button type="submit" class="btn btn-primary"
+                    style="width:100%;margin-top:0.5rem;">
+                Sign In
+            </button>
+        </form>
+
+        <p style="text-align:center;margin-top:1.2rem;font-size:0.9rem;">
+            Don't have an account?
+            <a th:href="@{/register}" style="color:#3498db;">Register here</a>
+        </p>
+    </div>
+</div>
+</body>
+</html>

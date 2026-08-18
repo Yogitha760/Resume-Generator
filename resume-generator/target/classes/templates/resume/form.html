@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Build Resume – Resume Generator</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<div class="navbar">
+    <a href="/dashboard" class="brand">📄 Resume Generator</a>
+    <nav>
+        <a th:href="@{/dashboard}">Dashboard</a>
+        <form th:action="@{/logout}" method="post" style="display:inline;">
+            <button type="submit"
+                    style="background:none;border:none;color:#ecf0f1;
+                           cursor:pointer;font-size:0.95rem;margin-left:1.5rem;">
+                Logout
+            </button>
+        </form>
+    </nav>
+</div>
+
+<div class="container">
+    <h1 style="color:#2c3e50;margin-bottom:1.5rem;">Build Your Resume</h1>
+
+    <form th:action="@{/resume/create}" method="post"
+          th:object="${resumeDto}">
+
+        <!-- Basic Info -->
+        <div class="card">
+            <div class="card-title">📋 Basic Information</div>
+            <div class="form-group">
+                <label>Resume Title *</label>
+                <input type="text" class="form-control"
+                       th:field="*{title}"
+                       placeholder="e.g. Software Engineer Resume" required>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Phone</label>
+                    <input type="text" class="form-control"
+                           th:field="*{phone}" placeholder="+1 555 000 0000">
+                </div>
+                <div class="form-group">
+                    <label>Address</label>
+                    <input type="text" class="form-control"
+                           th:field="*{address}" placeholder="City, State">
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>LinkedIn URL</label>
+                    <input type="text" class="form-control"
+                           th:field="*{linkedIn}"
+                           placeholder="linkedin.com/in/yourname">
+                </div>
+                <div class="form-group">
+                    <label>Website / Portfolio</label>
+                    <input type="text" class="form-control"
+                           th:field="*{website}" placeholder="yourportfolio.com">
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Professional Summary</label>
+                <textarea class="form-control" rows="4"
+                          th:field="*{summary}"
+                          placeholder="Brief professional summary..."></textarea>
+            </div>
+        </div>
+
+        <!-- Education -->
+        <div class="card">
+            <div class="card-title">🎓 Education</div>
+            <div id="educationContainer">
+                <div class="education-entry" id="edu-0">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Institution</label>
+                            <input type="text" class="form-control"
+                                   name="educations[0].institution"
+                                   placeholder="University / College">
+                        </div>
+                        <div class="form-group">
+                            <label>Degree</label>
+                            <input type="text" class="form-control"
+                                   name="educations[0].degree"
+                                   placeholder="Bachelor of Science">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Field of Study</label>
+                            <input type="text" class="form-control"
+                                   name="educations[0].fieldOfStudy"
+                                   placeholder="Computer Science">
+                        </div>
+                        <div class="form-group">
+                            <label>GPA (optional)</label>
+                            <input type="number" step="0.01" class="form-control"
+                                   name="educations[0].gpa" placeholder="3.80">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Start Year</label>
+                            <input type="text" class="form-control"
+                                   name="educations[0].startYear" placeholder="2020">
+                        </div>
+                        <div class="form-group">
+                            <label>End Year</label>
+                            <input type="text" class="form-control"
+                                   name="educations[0].endYear" placeholder="2024">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <button type="button" class="btn btn-outline"
+                    id="addEducation" style="margin-top:1rem;">
+                + Add Another Education
+            </button>
+        </div>
+
+        <!-- Work Experience -->
+        <div class="card">
+            <div class="card-title">💼 Work Experience</div>
+            <div id="workContainer">
+                <div class="work-entry" id="work-0">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Company</label>
+                            <input type="text" class="form-control"
+                                   name="workExperiences[0].company"
+                                   placeholder="Company Name">
+                        </div>
+                        <div class="form-group">
+                            <label>Position</label>
+                            <input type="text" class="form-control"
+                                   name="workExperiences[0].position"
+                                   placeholder="Job Title">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Start Date</label>
+                            <input type="month" class="form-control"
+                                   name="workExperiences[0].startDate">
+                        </div>
+                        <div class="form-group">
+                            <label>End Date</label>
+                            <input type="month" class="form-control"
+                                   name="workExperiences[0].endDate">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>
+                            <input type="checkbox"
+                                   name="workExperiences[0].isCurrent">
+                            Currently working here
+                        </label>
+                    </div>
+                    <div class="form-group">
+                        <label>Description / Responsibilities</label>
+                        <textarea class="form-control" rows="3"
+                                  name="workExperiences[0].description"
+                                  placeholder="Describe your role and achievements..."></textarea>
+                    </div>
+                </div>
+            </div>
+            <button type="button" class="btn btn-outline"
+                    id="addWork" style="margin-top:1rem;">
+                + Add Another Experience
+            </button>
+        </div>
+
+        <!-- Skills -->
+        <div class="card">
+            <div class="card-title">⚡ Skills</div>
+            <div class="form-group">
+                <label>Skill Name</label>
+                <input type="text" class="form-control"
+                       name="skills[0].name" placeholder="e.g. Java, Python, SQL">
+            </div>
+            <div class="form-group">
+                <label>Category</label>
+                <input type="text" class="form-control"
+                       name="skills[0].category"
+                       placeholder="e.g. Programming, Database, Framework">
+            </div>
+            <div class="form-group">
+                <label>Proficiency (1–5)</label>
+                <input type="range" class="skill-slider"
+                       name="skills[0].proficiency" min="1" max="5" value="3">
+                <span>Intermediate</span>
+            </div>
+        </div>
+
+        <!-- Template Selection -->
+        <div class="card">
+            <div class="card-title">🎨 Choose Template</div>
+            <input type="hidden" name="templateName" id="selectedTemplate" value="classic">
+            <div class="template-grid">
+                <div class="template-card selected" data-template="classic">
+                    <div class="template-thumbnail"
+                         style="background:linear-gradient(135deg,#2c3e50,#3498db);
+                                display:flex;align-items:center;justify-content:center;
+                                color:#fff;font-size:1.2rem;">Classic</div>
+                    <div class="template-name">Classic</div>
+                </div>
+                <div class="template-card" data-template="modern">
+                    <div class="template-thumbnail"
+                         style="background:linear-gradient(135deg,#8e44ad,#3498db);
+                                display:flex;align-items:center;justify-content:center;
+                                color:#fff;font-size:1.2rem;">Modern</div>
+                    <div class="template-name">Modern</div>
+                </div>
+                <div class="template-card" data-template="minimal">
+                    <div class="template-thumbnail"
+                         style="background:linear-gradient(135deg,#27ae60,#2ecc71);
+                                display:flex;align-items:center;justify-content:center;
+                                color:#fff;font-size:1.2rem;">Minimal</div>
+                    <div class="template-name">Minimal</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Submit -->
+        <div style="text-align:center;margin:2rem 0;">
+            <button type="submit" class="btn btn-success"
+                    style="padding:0.8rem 3rem;font-size:1rem;">
+                💾 Save & Preview Resume
+            </button>
+        </div>
+
+    </form>
+</div>
+
+<script th:src="@{/js/validation.js}"></script>
+</body>
